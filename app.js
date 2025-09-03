@@ -244,6 +244,10 @@ const authMiddleware = (roles = []) => async (req, res, next) => {
     res.status(401).json({ msg: 'Invalid token' });
   }
 };
+// Simple health check route
+app.get("/", (req, res) => {
+  res.send("✅ SITAS Backend API is running successfully!");
+});
 
 // ----------------- AUTH -----------------
 app.post("/api/auth/register", asyncHandler(async (req, res) => {
