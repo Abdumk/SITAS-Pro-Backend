@@ -11,10 +11,9 @@ const cors = require('cors');
 const app = express();
 
 app.use(express.json());
-// ✅ Enhanced CORS Setup
-const corsOptions = {
-  origin: 'http://localhost:5173', // Your frontend URL
-  credentials: true,                // Allow cookies/auth headers
+app.use(cors({
+  origin: '*', // Accept requests from any origin
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: [
     'Origin',
@@ -24,9 +23,24 @@ const corsOptions = {
     'Authorization',
     'Accept-Version'
   ],
-};
+}));
 
-app.use(cors(corsOptions));
+// // ✅ Enhanced CORS Setup
+// const corsOptions = {
+//   origin: 'http://localhost:5173', // Your frontend URL
+//   credentials: true,                // Allow cookies/auth headers
+//   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+//   allowedHeaders: [
+//     'Origin',
+//     'X-Requested-With',
+//     'Content-Type',
+//     'Accept',
+//     'Authorization',
+//     'Accept-Version'
+//   ],
+// };
+
+// app.use(cors(corsOptions));
 
 // ----------------- MONGODB CONNECTION -----------------
 mongoose.connect(process.env.MONGO_URI)
